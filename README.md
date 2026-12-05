@@ -16,7 +16,7 @@ The plugin never automatically deletes, bans, suspends, or locks out users.
 
 ## Install
 
-**Release status:** This README describes the `0.1.1` source. If npm or your instance still offers only `0.1.0`, that package is an earlier snapshot. Check the [published versions](https://www.npmjs.com/package/peertube-plugin-profile-link-review?activeTab=versions), or install the current checkout from a path on the PeerTube server as described in the [developer documentation](https://github.com/HugeFrog24/peertube-plugin-profile-link-review/blob/main/docs/DEVELOPMENT.md).
+This README describes version `0.1.1`. Check the [published versions](https://www.npmjs.com/package/peertube-plugin-profile-link-review?activeTab=versions) if your instance's plugin index has not yet listed it.
 
 To install the latest published version, open **Administration → Settings → Plugins/Themes → Search plugins** in PeerTube, search for **Profile Link Review**, and install `peertube-plugin-profile-link-review`. PeerTube's plugin index may take about a day to list a newly published npm package.
 

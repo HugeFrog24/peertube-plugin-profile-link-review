@@ -132,6 +132,6 @@ Publish the reviewed new version from a clean checkout with an npm account that 
 npm publish
 ```
 
-The next planned release is `0.1.1`; `0.1.0` is already published and remains an immutable historical snapshot. Verify the registry metadata, packed README, and package page after publication. npm updates the displayed README only when a new version is published. An npm `name@version` cannot be overwritten, even if it is unpublished: the old `/v/<version>` page remains tied to that release, while the unversioned package page follows the latest version. PeerTube's plugin index may take roughly 24 hours to show the package.
+The `0.1.1` release follows `0.1.0`, which remains an immutable historical snapshot. Verify the registry metadata, packed README, and package page after publication. npm updates the displayed README only when a new version is published. An npm `name@version` cannot be overwritten, even if it is unpublished: the old `/v/<version>` page remains tied to that release, while the unversioned package page follows the latest version. PeerTube's plugin index may take roughly 24 hours to show the package.
 
 References: [PeerTube plugin guide](https://docs.joinpeertube.org/contribute/plugins), [PeerTube plugin API](https://docs.joinpeertube.org/api/plugins), [PeerTube CLI](https://docs.joinpeertube.org/maintain/tools), and [npm publishing requirements](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/).
