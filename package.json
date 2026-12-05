@@ -1,0 +1,34 @@
+{
+  "name": "peertube-plugin-profile-link-review",
+  "version": "0.1.0",
+  "description": "Review PeerTube profile and channel Support text with optional email and Telegram alerts",
+  "license": "AGPL-3.0-or-later",
+  "author": { "name": "HugeFrog24", "url": "https://github.com/HugeFrog24" },
+  "homepage": "https://github.com/HugeFrog24/peertube-plugin-profile-link-review",
+  "repository": { "type": "git", "url": "git+https://github.com/HugeFrog24/peertube-plugin-profile-link-review.git" },
+  "bugs": "https://github.com/HugeFrog24/peertube-plugin-profile-link-review/issues",
+  "engine": {
+    "peertube": ">=8.3.0"
+  },
+  "keywords": ["peertube", "plugin", "moderation", "profile", "spam"],
+  "library": "./main.js",
+  "staticDirs": {},
+  "css": ["client/review-18b3d488321c.css"],
+  "clientScripts": [
+    {
+      "script": "client/review-c5ff7e8de719.js",
+      "scopes": ["common"]
+    }
+  ],
+  "files": ["main.js", "lib", "client", "README.md"],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test",
+    "dev:mock": "node tools/mock-server.js",
+    "test:integration": "node tools/integration/run.js",
+    "docs:screenshots": "node tools/capture-readme.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

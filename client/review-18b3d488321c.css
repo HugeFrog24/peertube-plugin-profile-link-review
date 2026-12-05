@@ -1,0 +1,323 @@
+.profile-link-review {
+  color: var(--fg);
+  container-type: inline-size;
+}
+
+.profile-link-review-options,
+.profile-link-review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.profile-link-review-monitor {
+  border: 1px solid var(--border-secondary, var(--input-border-color));
+  border-radius: 0.35rem;
+  background: var(--bg-secondary, var(--bg));
+  padding: 0.75rem 1rem;
+}
+
+.profile-link-review-monitor h2 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.profile-link-review-monitor p {
+  margin: 0.25rem 0;
+}
+
+.profile-link-review-monitor p:empty {
+  display: none;
+}
+
+.profile-link-review-monitor-summary[data-state="overdue"] {
+  border-inline-start: 0.25rem solid var(--primary);
+  padding-inline-start: 0.5rem;
+  font-weight: 600;
+}
+
+.profile-link-review-monitor-actions > * {
+  margin-top: 0.5rem;
+  border: 1px solid var(--border-primary, var(--primary));
+  background: var(--bg);
+  text-decoration: none;
+}
+
+.profile-link-review-monitor-actions > [hidden] {
+  display: none;
+}
+
+.profile-link-review-monitor-actions > *:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.profile-link-review-monitor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.profile-link-review-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.profile-link-review-options[hidden] {
+  display: none;
+}
+
+.profile-link-review-option input {
+  accent-color: var(--input-check-active-bg, var(--primary));
+}
+
+.profile-link-review-summary {
+  color: var(--fg-300, var(--fg));
+}
+
+.profile-link-review-help-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.profile-link-review-help {
+  position: relative;
+}
+
+.profile-link-review-help summary {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--fg-300, var(--fg));
+  border-radius: 50%;
+  color: var(--fg-300, var(--fg));
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.profile-link-review-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-link-review-help summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.profile-link-review-help-panel {
+  position: absolute;
+  z-index: 10;
+  display: none;
+  width: min(19rem, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border: 1px solid var(--border-secondary, var(--input-border-color));
+  border-radius: 0.35rem;
+  background: var(--bg-secondary, var(--bg));
+  color: var(--fg);
+  box-shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 15%);
+}
+
+.profile-link-review-help:hover .profile-link-review-help-panel,
+.profile-link-review-help:focus-within .profile-link-review-help-panel,
+.profile-link-review-help[open] .profile-link-review-help-panel {
+  display: block;
+}
+
+.profile-link-review-progress-slot {
+  min-height: 2.75rem;
+}
+
+.profile-link-review-progress-label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--fg-300, var(--fg));
+}
+
+.profile-link-review-progress-label[hidden] {
+  display: none;
+}
+
+.profile-link-review-progress-label progress {
+  display: block;
+  width: 100%;
+  height: 0.65rem;
+  accent-color: var(--primary);
+  color: var(--primary);
+}
+
+.profile-link-review-progress-label progress::-webkit-progress-bar {
+  background-color: var(--bg-secondary-400, var(--bg-secondary));
+  border-radius: 0.4rem;
+}
+
+.profile-link-review-progress-label progress::-webkit-progress-value {
+  background-color: var(--primary);
+  border-radius: 0.4rem;
+}
+
+.profile-link-review-progress-label progress::-moz-progress-bar {
+  background-color: var(--primary);
+  border-radius: 0.4rem;
+}
+
+.profile-link-review-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.profile-link-review-table {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.profile-link-review-table th,
+.profile-link-review-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-secondary, var(--input-border-color));
+  text-align: start;
+  vertical-align: top;
+}
+
+.profile-link-review-table th {
+  background: var(--bg-secondary-400, var(--bg-secondary));
+  font-weight: 600;
+}
+
+.profile-link-review-table td:nth-child(3) {
+  max-width: 30rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-link-review-table td:nth-child(4) {
+  overflow-wrap: anywhere;
+}
+
+.profile-link-review-table a {
+  color: var(--border-primary, var(--primary));
+}
+
+.profile-link-review-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-link-review-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg-secondary-400, var(--bg-secondary));
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.profile-link-review-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-link-review-avatar img[hidden] {
+  display: none;
+}
+
+.profile-link-review-table button {
+  margin: 0 0.4rem 0.4rem 0;
+  border: 1px solid var(--border-primary, var(--primary));
+  background: var(--bg);
+  text-decoration: none;
+  white-space: normal;
+}
+
+.profile-link-review-table button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.profile-link-review-report-link {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+@container (max-width: 1250px) {
+  .profile-link-review-help-line {
+    position: relative;
+  }
+
+  .profile-link-review-help {
+    position: static;
+  }
+
+  .profile-link-review-help-panel {
+    top: calc(100% + 0.35rem);
+    left: 0;
+  }
+
+  .profile-link-review-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .profile-link-review-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .profile-link-review-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1rem;
+  }
+
+  .profile-link-review-table tr,
+  .profile-link-review-table td {
+    display: block;
+  }
+
+  .profile-link-review-table tr {
+    border: 1px solid var(--border-secondary, var(--input-border-color));
+    border-radius: 0.35rem;
+    background: var(--bg-secondary, var(--bg));
+  }
+
+  .profile-link-review-table td {
+    max-width: none;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .profile-link-review-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--fg-300, var(--fg));
+    font-weight: 600;
+  }
+
+  .profile-link-review-table td:last-child {
+    border-bottom: 0;
+  }
+}

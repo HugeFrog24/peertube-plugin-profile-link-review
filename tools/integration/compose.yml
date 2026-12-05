@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: peertube
+      POSTGRES_USER: peertube
+      POSTGRES_PASSWORD: ${PLR_TEST_DB_PASSWORD:?Set a disposable database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U peertube -d peertube']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    ports:
+      - '127.0.0.1:${PLR_TEST_MAIL_PORT:?Set a loopback mail port}:8025'
+
+  peertube:
+    image: ${PLR_TEST_IMAGE:-chocobozzz/peertube:v8.3.2}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    environment:
+      PT_INITIAL_ROOT_PASSWORD: ${PLR_TEST_ROOT_PASSWORD:?Set a disposable admin password}
+      PEERTUBE_SECRET: ${PLR_TEST_SECRET:?Set a disposable PeerTube secret}
+      PEERTUBE_ADMIN_EMAIL: admin@review-test.invalid
+      PEERTUBE_LISTEN_HOSTNAME: 0.0.0.0
+      PEERTUBE_LISTEN_PORT: ${PLR_TEST_PORT}
+      PEERTUBE_WEBSERVER_HOSTNAME: 127.0.0.1
+      PEERTUBE_WEBSERVER_PORT: ${PLR_TEST_PORT:?Set a loopback PeerTube port}
+      PEERTUBE_WEBSERVER_HTTPS: 'false'
+      PEERTUBE_DB_HOSTNAME: postgres
+      PEERTUBE_DB_NAME: peertube
+      PEERTUBE_DB_USERNAME: peertube
+      PEERTUBE_DB_PASSWORD: ${PLR_TEST_DB_PASSWORD}
+      PEERTUBE_REDIS_HOSTNAME: redis
+      PEERTUBE_SMTP_HOSTNAME: mailpit
+      PEERTUBE_SMTP_PORT: '1025'
+      PEERTUBE_SMTP_TLS: 'false'
+      PEERTUBE_SMTP_DISABLE_STARTTLS: 'true'
+      PEERTUBE_SMTP_FROM: admin@review-test.invalid
+      PEERTUBE_SIGNUP_ENABLED: 'true'
+      PEERTUBE_SIGNUP_REQUIRES_EMAIL_VERIFICATION: 'false'
+      PEERTUBE_SECURITY_PASSWORD_CONFIRMATION_ENABLED: 'false'
+    ports:
+      - '127.0.0.1:${PLR_TEST_PORT}:${PLR_TEST_PORT}'
+    healthcheck:
+      test: [CMD-SHELL, 'node -e "fetch(\"http://127.0.0.1:${PLR_TEST_PORT}/api/v1/config\").then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"']
+      interval: 2s
+      timeout: 2s
+      retries: 90
+    volumes:
+      - data:/data
+      - config:/config
+      - ../../:/peertube-plugin-profile-link-review:ro
+
+volumes:
+  database:
+  data:
+  config:
