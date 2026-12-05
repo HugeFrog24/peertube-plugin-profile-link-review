@@ -421,14 +421,14 @@ test('administrator scan finds linked and prose-only descriptions, excluding sta
     await all(root, 'button').find(button => button.textContent === 'Scan local profiles').fire('click')
     assert.equal(all(root, 'progress').length, 1)
     assert.equal(all(root, 'label').find(label => label.className === 'profile-link-review-progress-label').hidden, true)
-    assert.ok(JSON.stringify(root).includes('Scan complete: 3 users, 3 local channels (4 listed), 4 review items.'))
+    assert.ok(JSON.stringify(root).includes('Scan complete: checked 3 users and 3 local channels. Found 4 non-empty text fields. 1 remote channel excluded from review.'))
     assert.equal(all(root, 'tbody')[0].children.length, 3)
     assert.deepEqual(all(root, 'a').filter(a => a.className === 'profile-link-review-profile-link').map(a => a.href),
       [ '/a/spam', '/c/spam_channel', '/c/creator_channel' ])
     assert.deepEqual(all(root, 'img').map(img => img.src), [ '/account-48.png', 'https://cdn.example/channel-40.png' ])
     assert.equal(all(root, 'img')[0].loading, 'lazy')
     assert.equal(all(root, 'img')[0].alt, '')
-    assert.ok(JSON.stringify(root).includes('Showing 3 of 4 review items'))
+    assert.ok(JSON.stringify(root).includes('Showing 3 of 4 non-empty text fields'))
     assert.ok(JSON.stringify(root).includes('Domain: garden.example.com'))
     assert.ok(JSON.stringify(root).includes('0 videos · 0 comments'))
     assert.ok(JSON.stringify(root).includes('4 videos · 12 comments'))
@@ -653,7 +653,8 @@ test('scan bar waits one second, reports a phase count, and hides on completion'
     await scan
     assert.equal(progressLabel.hidden, true)
     assert.equal(timers.size, 0)
-    assert.match(status.textContent, /Scan complete: 101 users, 0 local channels \(0 listed\)/)
+    assert.equal(status.textContent,
+      'Scan complete: checked 101 users and 0 local channels. Found 0 non-empty text fields. 0 remote channels excluded from review.')
   } finally {
     globalThis.document = previousDocument
     globalThis.fetch = previousFetch

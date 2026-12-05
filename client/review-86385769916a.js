@@ -318,6 +318,10 @@ function mountReview (rootEl, peertubeHelpers) {
     progressLabel.hidden = true
   }
 
+  function countNoun (count, noun) {
+    return `${count} ${noun}${count === 1 ? '' : 's'}`
+  }
+
   function renderRows () {
     const visible = findings.filter(finding => {
       if (focusMode || finding.reportId) return true
@@ -337,7 +341,8 @@ function mountReview (rootEl, peertubeHelpers) {
       noSignalHidden ? `${noSignalHidden} without signals hidden` : ''
     ].filter(Boolean).join('; ')
     filterSummary.textContent = focusMode ? (findings.length ? 'Showing the current review text.' : '') : findings.length
-      ? `Showing ${visible.length} of ${findings.length} review items.` + (hiddenSummary ? ` ${hiddenSummary}.` : '')
+      ? `Showing ${visible.length} of ${countNoun(findings.length, 'non-empty text field')}.` +
+        (hiddenSummary ? ` ${hiddenSummary}.` : '')
       : ''
   }
 
@@ -803,7 +808,7 @@ function mountReview (rootEl, peertubeHelpers) {
       scanned += result.data.length
       progress.max = Math.max(result.total, 1)
       progress.value = result.total === 0 ? 1 : Math.min(scanned, result.total)
-      status.textContent = `Scanned ${scanned} of ${result.total} ${label}; found ${findings.length} review items.`
+      status.textContent = `Scanned ${scanned} of ${result.total} ${label}; found ${countNoun(findings.length, 'non-empty text field')}.`
       if (scanned >= result.total || result.data.length === 0) break
     }
     return scanned
@@ -875,12 +880,14 @@ function mountReview (rootEl, peertubeHelpers) {
         status.textContent = 'Loading review details…'
         await loadReviewStates(findings)
         await loadActivity(findings)
-        status.textContent = `Scan complete: ${userCount} users, ${localChannelCount} local channels ` +
-          `(${channelCount} listed), ${findings.length} review items.`
+        const remoteChannelCount = channelCount - localChannelCount
+        status.textContent = `Scan complete: checked ${countNoun(userCount, 'user')} and ` +
+          `${countNoun(localChannelCount, 'local channel')}. Found ${countNoun(findings.length, 'non-empty text field')}. ` +
+          `${countNoun(remoteChannelCount, 'remote channel')} excluded from review.`
       } else {
         await loadReviewStates(findings)
         await loadActivity(findings)
-        status.textContent = `Scan stopped after finding ${findings.length} review items.`
+        status.textContent = `Scan stopped after finding ${countNoun(findings.length, 'non-empty text field')}.`
       }
     } catch (error) {
       status.textContent = `Scan stopped: ${error.message}. Check your permissions and retry.`
