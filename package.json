@@ -1,6 +1,6 @@
 {
   "name": "peertube-plugin-profile-link-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Review PeerTube profile and channel Support text with optional email and Telegram alerts",
   "license": "AGPL-3.0-or-later",
   "author": { "name": "HugeFrog24", "url": "https://github.com/HugeFrog24" },

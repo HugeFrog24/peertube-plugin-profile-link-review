@@ -103,7 +103,7 @@ npm run docs:screenshots
 
 For a real instance, install from a persistent path on the PeerTube server using its plugin manager or `peertube-cli plugins install --path /absolute/path/to/peertube-plugin-profile-link-review`. The path basename must be the npm package name. PeerTube copies the directory, while its pnpm dependency still points to the source path; keep that source available for later package operations. Changing source files afterward does not update the installed plugin. Test both narrow and desktop layouts and confirm the registered client asset URL returns 200. Check the URL only after installation: a CDN may cache an early 404 for hours.
 
-PeerTube serves plugin assets with a long immutable cache lifetime. When client JavaScript or CSS changes while the package version stays `0.1.0`, rename the changed asset to a new content-hashed filename and update `clientScripts` or `css` in `package.json`. Tests and the mock read the script path from the package manifest.
+PeerTube serves plugin assets with a long immutable cache lifetime. When client JavaScript or CSS changes, rename the changed asset to a new content-hashed filename and update `clientScripts` or `css` in `package.json`, even if the package version also changes. Tests and the mock read the script path from the package manifest.
 
 ## Experimental profile HTML response
 
@@ -132,6 +132,6 @@ Publish the reviewed new version from a clean checkout with an npm account that 
 npm publish
 ```
 
-Verify the registry metadata, packed README, and package page after publication. npm updates the displayed README only when a new version is published. An npm `name@version` cannot be overwritten, even if it is unpublished: the old `/v/<version>` page remains tied to that release, while the unversioned package page follows the latest version. The user has pinned the repository to `0.1.0` until they choose a new version. PeerTube's plugin index may take roughly 24 hours to show the package.
+The next planned release is `0.1.1`; `0.1.0` is already published and remains an immutable historical snapshot. Verify the registry metadata, packed README, and package page after publication. npm updates the displayed README only when a new version is published. An npm `name@version` cannot be overwritten, even if it is unpublished: the old `/v/<version>` page remains tied to that release, while the unversioned package page follows the latest version. PeerTube's plugin index may take roughly 24 hours to show the package.
 
 References: [PeerTube plugin guide](https://docs.joinpeertube.org/contribute/plugins), [PeerTube plugin API](https://docs.joinpeertube.org/api/plugins), [PeerTube CLI](https://docs.joinpeertube.org/maintain/tools), and [npm publishing requirements](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/).

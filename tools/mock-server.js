@@ -8,6 +8,8 @@ const { descriptionSignals } = require('../lib/signals')
 const manifest = require('../package.json')
 const clientScriptPath = manifest.clientScripts[0].script
 const clientCssPath = manifest.css[0]
+const routerRoute = `/plugins/profile-link-review/${manifest.version}/router`
+const reviewRoute = `${routerRoute}/review`
 
 const reviews = new Map()
 const reports = new Map()
@@ -65,7 +67,7 @@ register({
   peertubeHelpers: {
     getUser: () => ({ role: { id: 0, label: 'Administrator' } }),
     getAuthHeader: () => ({ Authorization: 'Bearer mock' }),
-    getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+    getBaseRouterRoute: () => '${routerRoute}'
   }
 })
 route.onMount({ rootEl: document.querySelector('#app') })
@@ -85,7 +87,7 @@ function page (items, url) {
 async function handler (req, res) {
   const url = new URL(req.url, 'http://localhost')
 
-  if (url.pathname.startsWith('/plugins/profile-link-review/0.1.0/router/review/')) {
+  if (url.pathname.startsWith(`${reviewRoute}/`)) {
     if (req.method !== 'POST') return sendJson(res, { error: 'Method not allowed' }, 405)
     if (req.headers.authorization !== 'Bearer mock') return sendJson(res, { error: 'Unauthorized' }, 401)
     let payload
@@ -182,7 +184,7 @@ async function handler (req, res) {
       reports.set(key, { digest, abuseId: reportId })
       return sendJson(res, { reportId, alreadyReported: false })
     }
-    const decision = /^\/plugins\/profile-link-review\/0\.1\.0\/router\/review\/(approve|flag|clear)$/.exec(url.pathname)?.[1]
+    const decision = /^(approve|flag|clear)$/.exec(url.pathname.slice(`${reviewRoute}/`.length))?.[1]
     if (decision) {
       const { kind, id, field = 'description', expectedDigest } = payload
       if (!validReference(kind, id) || !validField(kind, field) || !isDigest(expectedDigest)) return sendJson(res, { error: 'Invalid reference' }, 400)

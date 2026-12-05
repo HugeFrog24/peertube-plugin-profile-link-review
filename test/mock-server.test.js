@@ -5,8 +5,9 @@ const { test } = require('node:test')
 const http = require('node:http')
 const { handler } = require('../tools/mock-server')
 const { descriptionDigest } = require('../lib/reviews')
-const clientScriptPath = require('../package.json').clientScripts[0].script
-const clientCssPath = require('../package.json').css[0]
+const manifest = require('../package.json')
+const clientScriptPath = manifest.clientScripts[0].script
+const clientCssPath = manifest.css[0]
 
 test('mock serves the review APIs without PeerTube or external services', async () => {
   const server = http.createServer(handler)
@@ -37,7 +38,7 @@ test('mock serves the review APIs without PeerTube or external services', async 
     const unauthorized = await fetch(`${base}/api/v1/users`)
     assert.equal(unauthorized.status, 401)
 
-    const reviewPath = `${base}/plugins/profile-link-review/0.1.0/router/review`
+    const reviewPath = `${base}/plugins/profile-link-review/${manifest.version}/router/review`
     const digest = descriptionDigest(users.data[1].account.description)
     const auth = { Authorization: 'Bearer mock', 'Content-Type': 'application/json' }
     const monitor = await fetch(`${reviewPath}/monitor-status`, {

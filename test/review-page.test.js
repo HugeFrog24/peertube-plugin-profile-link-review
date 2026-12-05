@@ -6,7 +6,9 @@ const fs = require('node:fs/promises')
 const path = require('node:path')
 const { setTimeout: delay } = require('node:timers/promises')
 const { descriptionDigest } = require('../lib/reviews')
-const clientScriptPath = require('../package.json').clientScripts[0].script
+const manifest = require('../package.json')
+const clientScriptPath = manifest.clientScripts[0].script
+const routerRoute = `/plugins/profile-link-review/${manifest.version}/router`
 
 class Element {
   constructor (tag) {
@@ -116,7 +118,7 @@ test('monitor panel shows a failed check and refreshes without exposing an addre
       peertubeHelpers: {
         getUser: () => ({ role: 0 }),
         getAuthHeader: () => ({ Authorization: 'test' }),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
@@ -240,7 +242,7 @@ test('alert link loads one current description and warns when it changed', async
       peertubeHelpers: {
         getUser: () => ({ role: { id: 0 } }),
         getAuthHeader: () => ({ Authorization: 'test' }),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
@@ -254,10 +256,10 @@ test('alert link loads one current description and warns when it changed', async
     assert.ok(JSON.stringify(root).includes('current.example.org'))
     assert.ok(!JSON.stringify(root).includes('token=secret'))
     assert.deepEqual(requests.map(url => url.split('?')[0]), [
-      '/plugins/profile-link-review/0.1.0/router/review/monitor-status',
-      '/plugins/profile-link-review/0.1.0/router/review/subject',
-      '/plugins/profile-link-review/0.1.0/router/review/status',
-      '/plugins/profile-link-review/0.1.0/router/review/activity'
+      `${routerRoute}/review/monitor-status`,
+      `${routerRoute}/review/subject`,
+      `${routerRoute}/review/status`,
+      `${routerRoute}/review/activity`
     ])
     await all(root, 'button').find(button => button.textContent === 'Approve description').fire('click')
     assert.equal(approvedBody.expectedDigest, descriptionDigest(currentDescription))
@@ -305,7 +307,7 @@ test('scan hides approved descriptions but keeps reported items and alert views 
       peertubeHelpers: {
         getUser: () => ({ role: 0 }),
         getAuthHeader: () => ({ Authorization: 'test' }),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
@@ -406,7 +408,7 @@ test('administrator scan finds linked and prose-only descriptions, excluding sta
       peertubeHelpers: {
         getUser: () => ({ role: { id: 0, label: 'Administrator' } }),
         getAuthHeader: () => ({ Authorization: 'test' }),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
@@ -431,7 +433,7 @@ test('administrator scan finds linked and prose-only descriptions, excluding sta
     assert.ok(JSON.stringify(root).includes('0 videos · 0 comments'))
     assert.ok(JSON.stringify(root).includes('4 videos · 12 comments'))
     assert.deepEqual(activityRequest, { userIds: [ 2, 3 ] })
-    assert.deepEqual(requests.map(r => r.split('?')[0]), [ '/plugins/profile-link-review/0.1.0/router/review/monitor-status', '/api/v1/users', '/api/v1/video-channels', '/plugins/profile-link-review/0.1.0/router/review/status', '/plugins/profile-link-review/0.1.0/router/review/activity' ])
+    assert.deepEqual(requests.map(r => r.split('?')[0]), [ `${routerRoute}/review/monitor-status`, '/api/v1/users', '/api/v1/video-channels', `${routerRoute}/review/status`, `${routerRoute}/review/activity` ])
     assert.ok(!JSON.stringify(root).includes('password=secret'))
     assert.ok(!JSON.stringify(root).includes('token=private'))
     const showAll = all(root, 'input')[1]
@@ -535,7 +537,7 @@ test('uncertain moderation handoff requires a rescan before retrying', async () 
       peertubeHelpers: {
         getUser: () => ({ role: 0 }),
         getAuthHeader: () => ({ Authorization: 'test' }),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
@@ -623,7 +625,7 @@ test('scan bar waits one second, reports a phase count, and hides on completion'
       peertubeHelpers: {
         getUser: () => ({ role: 0 }),
         getAuthHeader: () => ({}),
-        getBaseRouterRoute: () => '/plugins/profile-link-review/0.1.0/router'
+        getBaseRouterRoute: () => routerRoute
       }
     })
     const root = new Element('root')
